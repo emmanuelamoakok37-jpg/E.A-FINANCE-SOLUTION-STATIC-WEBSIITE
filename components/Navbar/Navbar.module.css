@@ -1,0 +1,513 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background: color-mix(in srgb, var(--color-white) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform var(--transition-base);
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand:focus-visible {
+  outline-offset: 4px;
+}
+
+.logoWrap {
+  position: relative;
+  width: 220px;
+  height: 58px;
+}
+
+@media (max-width: 768px) {
+  .logoWrap {
+    width: 190px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoWrap {
+    width: 168px;
+    height: 44px;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-navy-mid);
+  transition: color var(--transition-base);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: 6px;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--color-navy);
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.navLinkActive {
+  color: var(--color-navy);
+}
+
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdownTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+  color: var(--color-navy-mid);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: color var(--transition-base);
+}
+
+.dropdownTrigger::after {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: 6px;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.dropdownTrigger:hover,
+.dropdownTrigger:focus-visible {
+  color: var(--color-navy);
+}
+
+.dropdownTrigger:hover::after,
+.dropdownTrigger:focus-visible::after,
+.dropdownTrigger.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.dropdownTrigger.navLinkActive {
+  color: var(--color-navy);
+}
+
+.chevron {
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: transform var(--transition-base);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownPanel {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 50%;
+  z-index: 1020;
+  min-width: 260px;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 48px rgba(0, 27, 58, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(6px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    visibility var(--transition-base);
+}
+
+.dropdownPanelOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdownPanel li {
+  margin: 0;
+}
+
+.dropdownLink,
+.dropdownLinkAll {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-navy-mid);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.dropdownLink:hover,
+.dropdownLink:focus-visible,
+.dropdownLinkAll:hover,
+.dropdownLinkAll:focus-visible {
+  background: color-mix(in srgb, var(--color-gold) 14%, var(--color-white));
+  color: var(--color-navy);
+}
+
+.dropdownLinkAll {
+  margin-top: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .actions {
+    display: none;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+  background: var(--color-gold);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+  box-shadow: 0 4px 18px rgba(176, 141, 87, 0.25);
+}
+
+.cta:hover {
+  background: var(--color-gold-deep);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 27, 58, 0.18);
+}
+
+.cta:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px rgba(0, 27, 58, 0.12);
+}
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.menuBtn:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .menuBtn {
+    display: inline-flex;
+  }
+}
+
+.menuIcon {
+  width: 22px;
+  height: 16px;
+  position: relative;
+}
+
+.menuIcon span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-navy);
+  border-radius: 2px;
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base),
+    top var(--transition-base);
+}
+
+.menuIcon span:nth-child(1) {
+  top: 0;
+}
+
+.menuIcon span:nth-child(2) {
+  top: 7px;
+}
+
+.menuIcon span:nth-child(3) {
+  top: 14px;
+}
+
+.menuIconOpen span:nth-child(1) {
+  top: 7px;
+  transform: rotate(45deg);
+}
+
+.menuIconOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuIconOpen span:nth-child(3) {
+  top: 7px;
+  transform: rotate(-45deg);
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.drawerOpen {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.drawerBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 27, 58, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.drawerPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(360px, 88vw);
+  height: 100%;
+  background: var(--color-white);
+  border-left: 1px solid var(--color-border);
+  padding: calc(var(--nav-height) + var(--space-6)) var(--space-6)
+    var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease-out);
+  box-shadow: -24px 0 48px var(--color-shadow);
+}
+
+.drawerOpen .drawerPanel {
+  transform: translateX(0);
+}
+
+.drawerLink {
+  padding: var(--space-4);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.drawerLink:hover,
+.drawerLink:focus-visible {
+  background: color-mix(in srgb, var(--color-gold) 18%, var(--color-white));
+}
+
+.drawerLinkActive {
+  background: color-mix(in srgb, var(--color-gold) 28%, var(--color-white));
+}
+
+.drawerCta {
+  margin-top: var(--space-4);
+}
+
+.drawerServices {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.drawerServicesToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-navy);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-base);
+}
+
+.drawerServicesToggle:hover,
+.drawerServicesToggle:focus-visible {
+  background: color-mix(in srgb, var(--color-gold) 18%, var(--color-white));
+}
+
+.drawerChevron {
+  flex-shrink: 0;
+  opacity: 0.8;
+  transition: transform var(--transition-base);
+}
+
+.drawerChevronOpen {
+  transform: rotate(180deg);
+}
+
+.drawerSublist {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-2) var(--space-3);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.4s var(--ease-out),
+    opacity 0.3s var(--ease-out);
+}
+
+.drawerSublistOpen {
+  max-height: 520px;
+  opacity: 1;
+}
+
+.drawerSublink,
+.drawerSublinkAll {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-navy-mid);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.drawerSublink:hover,
+.drawerSublink:focus-visible {
+  background: color-mix(in srgb, var(--color-gold) 12%, var(--color-white));
+  color: var(--color-navy);
+}
+
+.drawerSublinkAll {
+  margin-top: var(--space-1);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.drawerSublinkAll:hover,
+.drawerSublinkAll:focus-visible {
+  background: color-mix(in srgb, var(--color-gold) 18%, var(--color-white));
+}

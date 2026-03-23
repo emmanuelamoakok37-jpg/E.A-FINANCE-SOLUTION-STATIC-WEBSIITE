@@ -1,0 +1,168 @@
+.footer {
+  margin-top: auto;
+  background: var(--color-navy);
+  color: color-mix(in srgb, var(--color-white) 88%, transparent);
+  padding: var(--space-16) 0 var(--space-10);
+  border-top: 3px solid var(--color-gold);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: var(--space-10);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brandBlock {
+  max-width: 36ch;
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+}
+
+.tagline {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.taglineSecondary {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-bottom: var(--space-6);
+  color: color-mix(in srgb, var(--color-white) 82%, transparent);
+}
+
+.disclaimer {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: var(--space-4);
+  border-left: 3px solid var(--color-gold);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: color-mix(in srgb, var(--color-white) 82%, transparent);
+}
+
+.columnTitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-gold);
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footerLink {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-white) 92%, transparent);
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+  display: inline-block;
+}
+
+.footerLink:hover,
+.footerLink:focus-visible {
+  color: var(--color-white);
+  transform: translateX(4px);
+}
+
+.contactLine {
+  font-size: 0.95rem;
+  margin-bottom: var(--space-3);
+}
+
+.contactLine a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-base);
+}
+
+.contactLine a:hover {
+  color: var(--color-white);
+}
+
+.socialRow {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.social {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--color-white) 88%, transparent);
+  transition:
+    transform var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.social:hover,
+.social:focus-visible {
+  transform: scale(1.15);
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bottom {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--color-white) 70%, transparent);
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.badge {
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
