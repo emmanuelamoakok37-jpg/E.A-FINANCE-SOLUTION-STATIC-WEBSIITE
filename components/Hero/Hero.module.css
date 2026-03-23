@@ -46,6 +46,9 @@
   overflow: hidden;
   border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
   background: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (max-width: 900px) {
@@ -55,9 +58,13 @@
 }
 
 .photoScale {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  will-change: transform, opacity;
 }
 
 .heroPhoto {
